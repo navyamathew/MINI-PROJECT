@@ -67,9 +67,14 @@
 <label class="flex flex-col min-w-40 flex-1">
 <p class="text-[#111418] dark:text-gray-200 text-sm font-medium leading-normal pb-2">Password</p>
 <div class="flex w-full flex-1 items-stretch rounded-xl">
-<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#111418] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 h-14 placeholder:text-[#617589] p-[15px] rounded-r-none border-r-0 pr-2 text-base font-normal leading-normal" placeholder="Enter your password" type="password" value=""/>
+<input id="password"
+class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#111418] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 h-14 placeholder:text-[#617589] p-[15px] rounded-r-none border-r-0 pr-2 text-base font-normal leading-normal" placeholder="Enter your password" type="password" value=""/>
 <div class="text-[#617589] flex border border-[#dbe0e6] dark:border-gray-700 bg-white dark:bg-gray-800 items-center justify-center pr-[15px] rounded-r-xl border-l-0">
-<span class="material-symbols-outlined">visibility</span>
+<span id="toggleIcon"
+onclick="togglePassword()" 
+class="material-symbols-outlined cursor-pointer text-gray-400 hover:text-primary transition-colors">
+visibility
+</span>
 </div>
 </div>
 </label>
@@ -81,9 +86,10 @@
 </div>
 <!-- Primary Action -->
 <div class="px-4 py-6">
-<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl text-lg transition-colors">
-                Sign In
-            </button>
+<button onclick="loginUser()" 
+class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl text-lg transition-colors">
+    Sign In
+</button>
 </div>
 <!-- Divider -->
 <div class="flex items-center px-4 py-4">
@@ -93,8 +99,9 @@
 </div>
 <!-- Social Logins -->
 <div class="flex gap-4 px-4 pb-8">
-<button class="flex-1 flex items-center justify-center gap-2 border border-[#dbe0e6] dark:border-gray-700 rounded-xl h-14 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-<img alt="Google Logo" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGTCrYWBefkW4-nMNZzqFqv5_XMAjfG5ZXU2ByLZB306gDQvUNElQuTgFvzfRevbNsWsqVljkbtD22jUClbl_uE2b5S0ZkI-ymQFM5IEDw3lbNOEfBK9E929JJYkoNRtDthDbGS5IKjCYgOFou1qsBusRHLPJr1UGSfT4qoFcnw_-gE343FjaQw1-__nM3WXm2Zo6ecpWfZNCgwRoazsKw01A_RO4YtZatxqYnt5CvMN4SS1wqgOWikkH_fhBXbWTlZMpE4azIRSk"/>
+<button onclick="loginWithGoogle()" 
+class="flex-1 flex items-center justify-center gap-2 border border-[#dbe0e6] dark:border-gray-700 rounded-xl h-14 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+<img alt="Google Logo" class="w-5 h-5" src="./images.png"/>
 <span class="text-[#111418] dark:text-white font-medium">Google</span>
 </button>
 <button class="flex-1 flex items-center justify-center gap-2 border border-[#dbe0e6] dark:border-gray-700 rounded-xl h-14 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
@@ -110,4 +117,109 @@
 </p>
 </div>
 </div>
+
+<script>
+  function togglePassword() {
+    const passwordInput = document.getElementById("password");
+    const toggleIcon = document.getElementById("toggleIcon");
+
+    if (passwordInput.type === "password") {
+      passwordInput.type = "text";
+      toggleIcon.textContent = "visibility_off"; // icon changes to indicate password is visible
+    } else {
+      passwordInput.type = "password";
+      toggleIcon.textContent = "visibility"; // back to hidden
+    }
+  }
+</script>
+
+<script type="module">
+
+// 🔥 Firebase Imports
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { 
+    getAuth, 
+    GoogleAuthProvider, 
+    signInWithPopup 
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+// 🔥 Your Firebase Config
+const firebaseConfig = {
+    apiKey: "AIzaSyB-7PjG5gfg1f4FyKSKMeKsMIjiRUAPsx0",
+    authDomain: "mini-project-c7982.firebaseapp.com",
+    projectId: "mini-project-c7982",
+    appId: "1:181471840258:web:a2aef2139b25ac1fd2ff1b",
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// 🔥 Email Login (Your Existing Flask Flow)
+window.loginUser = async function () {
+    const email = document.querySelector("input[placeholder='student@university.edu']").value;
+    const password = document.getElementById("password").value;
+
+    const response = await fetch("http://127.0.0.1:5000/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email, password })
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+    alert("Login Successful!");
+
+    // 🔥 Save token for authenticated requests
+    localStorage.setItem("idToken", data.idToken);
+
+    // Optional: save uid
+    localStorage.setItem("uid", data.localId);
+
+    // 🔥 Redirect to notifications page
+    window.location.href = "notifications.html";
+
+} else {
+    alert(data.error);
+}
+};
+
+// 🔥 Google Login
+window.loginWithGoogle = async function () {
+
+    const provider = new GoogleAuthProvider();
+
+    try {
+        const result = await signInWithPopup(auth, provider);
+
+        // 🔥 Get Firebase ID Token
+        const idToken = await result.user.getIdToken();
+
+        // 🔥 Send token to Flask backend
+        const response = await fetch("http://127.0.0.1:5000/google-login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ idToken: idToken })
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+            alert("Google Login Successful!");
+            localStorage.setItem("idToken", idToken);
+
+            window.location.href = "notifications.html";
+
+        } else {
+            alert(data.error);
+        }
+
+    } catch (error) {
+        alert(error.message);
+    }
+};
+</script>
 </body></html>

@@ -46,7 +46,7 @@
 </div>
 <h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Notifications</h2>
 <div class="flex w-12 items-center justify-end">
-<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-[#111418] dark:text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<button onclick="markAllRead()" class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-[#111418] dark:text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
 <div class="text-[#111418] dark:text-white">
 <span class="material-symbols-outlined">done_all</span>
 </div>
@@ -55,98 +55,180 @@
 </div>
 <!-- Tabs -->
 <div class="bg-white dark:bg-background-dark">
-<div class="flex border-b border-[#dbe0e6] dark:border-gray-800 px-4 justify-between">
-<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-primary pb-[13px] pt-4 flex-1" href="#">
-<p class="text-sm font-bold leading-normal tracking-[0.015em]">All</p>
-</a>
-<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#617589] dark:text-gray-400 pb-[13px] pt-4 flex-1" href="#">
-<p class="text-sm font-bold leading-normal tracking-[0.015em]">Unread</p>
-</a>
-</div>
+  <div class="flex border-b border-[#dbe0e6] dark:border-gray-800 px-4 justify-between">
+
+    <a id="allTab"
+       onclick="showAll()"
+       class="flex flex-col items-center justify-center border-b-[3px] pb-[13px] pt-4 flex-1 cursor-pointer border-b-primary text-primary">
+      <p class="text-sm font-bold leading-normal tracking-[0.015em]">All</p>
+    </a>
+
+    <a id="unreadTab"
+       onclick="showUnread()"
+       class="flex flex-col items-center justify-center border-b-[3px] pb-[13px] pt-4 flex-1 cursor-pointer border-b-transparent text-[#617589] dark:text-gray-400">
+      <p class="text-sm font-bold leading-normal tracking-[0.015em]">Unread</p>
+    </a>
+
+  </div>
 </div>
 <!-- Reminders Section Header -->
 <div class="bg-background-light dark:bg-background-dark/50">
 <h3 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-6">Reminders</h3>
 </div>
-<!-- Reminders List -->
-<div class="flex flex-col bg-white dark:bg-background-dark">
-<!-- Urgent Reminder -->
-<div class="flex items-center gap-4 bg-white dark:bg-background-dark px-4 min-h-[80px] py-3 justify-between border-b border-gray-50 dark:border-gray-800">
-<div class="flex items-center gap-4">
-<div class="text-orange-500 flex items-center justify-center rounded-xl bg-orange-100 dark:bg-orange-500/20 shrink-0 size-12">
-<span class="material-symbols-outlined">alarm_on</span>
-</div>
-<div class="flex flex-col justify-center">
-<p class="text-[#111418] dark:text-white text-base font-semibold leading-normal line-clamp-1">Scholarship Deadline Today</p>
-<p class="text-[#617589] dark:text-gray-400 text-sm font-normal leading-normal line-clamp-2">The Merit Scholarship application closes at midnight tonight.</p>
-</div>
-</div>
-<div class="shrink-0"><p class="text-orange-500 text-xs font-bold leading-normal">2h</p></div>
-</div>
-<!-- Warning Reminder -->
-<div class="flex items-center gap-4 bg-white dark:bg-background-dark px-4 min-h-[80px] py-3 justify-between border-b border-gray-50 dark:border-gray-800">
-<div class="flex items-center gap-4">
-<div class="text-amber-500 flex items-center justify-center rounded-xl bg-amber-100 dark:bg-amber-500/20 shrink-0 size-12">
-<span class="material-symbols-outlined">event_busy</span>
-</div>
-<div class="flex flex-col justify-center">
-<p class="text-[#111418] dark:text-white text-base font-semibold leading-normal line-clamp-1">Internship RSVP Due</p>
-<p class="text-[#617589] dark:text-gray-400 text-sm font-normal leading-normal line-clamp-2">Final call for TechCorp Summer 2024 program responses.</p>
-</div>
-</div>
-<div class="shrink-0"><p class="text-[#617589] dark:text-gray-400 text-xs font-normal">5h</p></div>
-</div>
-</div>
-<!-- New Alerts Section Header -->
-<div class="bg-background-light dark:bg-background-dark/50">
-<h3 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-6">New Alerts</h3>
-</div>
-<!-- Alerts List -->
-<div class="flex flex-col bg-white dark:bg-background-dark">
-<!-- New Match Alert -->
-<div class="flex items-center gap-4 bg-white dark:bg-background-dark px-4 min-h-[80px] py-3 justify-between border-b border-gray-50 dark:border-gray-800">
-<div class="flex items-center gap-4">
-<div class="text-primary flex items-center justify-center rounded-xl bg-primary/10 dark:bg-primary/20 shrink-0 size-12">
-<span class="material-symbols-outlined">auto_awesome</span>
-</div>
-<div class="flex flex-col justify-center">
-<p class="text-[#111418] dark:text-white text-base font-semibold leading-normal line-clamp-1">New Scholarship Match!</p>
-<p class="text-[#617589] dark:text-gray-400 text-sm font-normal leading-normal line-clamp-2">Global Leaders Grant matches 95% of your profile.</p>
-</div>
-</div>
-<div class="shrink-0">
-<div class="size-2 rounded-full bg-primary mb-1"></div>
-<p class="text-[#617589] dark:text-gray-400 text-xs font-normal">12m</p>
-</div>
-</div>
-<!-- Event Alert -->
-<div class="flex items-center gap-4 bg-white dark:bg-background-dark px-4 min-h-[80px] py-3 justify-between border-b border-gray-50 dark:border-gray-800">
-<div class="flex items-center gap-4">
-<div class="text-purple-500 flex items-center justify-center rounded-xl bg-purple-100 dark:bg-purple-500/20 shrink-0 size-12">
-<span class="material-symbols-outlined">groups</span>
-</div>
-<div class="flex flex-col justify-center">
-<p class="text-[#111418] dark:text-white text-base font-semibold leading-normal line-clamp-1">Networking Mixer Tonight</p>
-<p class="text-[#617589] dark:text-gray-400 text-sm font-normal leading-normal line-clamp-2">Join local students for the "Future in AI" talk at 6 PM.</p>
-</div>
-</div>
-<div class="shrink-0"><p class="text-[#617589] dark:text-gray-400 text-xs font-normal">1d</p></div>
-</div>
-<!-- Success Alert -->
-<div class="flex items-center gap-4 bg-white dark:bg-background-dark px-4 min-h-[80px] py-3 justify-between border-b border-gray-50 dark:border-gray-800">
-<div class="flex items-center gap-4">
-<div class="text-emerald-500 flex items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-500/20 shrink-0 size-12">
-<span class="material-symbols-outlined">verified</span>
-</div>
-<div class="flex flex-col justify-center">
-<p class="text-[#111418] dark:text-white text-base font-semibold leading-normal line-clamp-1">Application Received</p>
-<p class="text-[#617589] dark:text-gray-400 text-sm font-normal leading-normal line-clamp-2">NASA Internship has confirmed receipt of your documents.</p>
-</div>
-</div>
-<div class="shrink-0"><p class="text-[#617589] dark:text-gray-400 text-xs font-normal">2d</p></div>
-</div>
-</div>
-<!-- Padding at bottom for scroll -->
-<div class="h-20 bg-background-light dark:bg-background-dark"></div>
-</div>
+
+<div id="notifications-container" class="flex flex-col bg-white dark:bg-background-dark"></div>
+
+<script>
+
+let allNotifications = [];
+let currentFilter = "all";
+document.addEventListener("DOMContentLoaded", function () {
+
+    const token = localStorage.getItem("idToken");
+
+    if (!token) {
+        alert("Please login first");
+        window.location.href = "login.html";
+        return;
+    }
+
+    fetch("http://127.0.0.1:5000/notifications", {
+        method: "GET",
+        headers: {
+            "Authorization": token
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+    allNotifications = data;
+    applyFilter();
+})
+    .catch(err => console.error(err));
+});
+
+
+function renderNotifications(notifications) {
+    const container = document.getElementById("notifications-container");
+    container.innerHTML = "";
+
+    if (notifications.length === 0) {
+        container.innerHTML = `
+            <p class="p-4 text-gray-500 text-center">
+                No notifications yet
+            </p>
+        `;
+        return;
+    }
+
+    notifications.forEach(notif => {
+
+        const card = document.createElement("div");
+        card.className = `
+            flex items-center gap-4 px-4 min-h-[80px] py-3 
+            justify-between border-b border-gray-50 dark:border-gray-800
+        `;
+
+        const isUnread = !notif.is_read;
+
+        card.innerHTML = `
+            <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="text-primary flex items-center justify-center rounded-xl bg-primary/10 dark:bg-primary/20 shrink-0 size-12">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </div>
+
+                    <div class="flex flex-col justify-center">
+                        <p class="text-base font-semibold ${isUnread ? 'text-[#111418] dark:text-white' : 'text-gray-400'}">
+                            ${notif.title}
+                        </p>
+                        <p class="text-sm ${isUnread ? 'text-[#617589] dark:text-gray-400' : 'text-gray-400'}">
+                            ${notif.message}
+                        </p>
+                    </div>
+                </div>
+
+                ${isUnread ? `
+                    <button onclick="markAsRead(${notif.id})"
+                        class="text-blue-500 text-sm">
+                        Mark as read
+                    </button>
+                ` : `
+                    <span class="text-green-500 text-sm font-semibold">✓ Read</span>
+                `}
+            </div>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+
+function markAsRead(notificationId) {
+    const token = localStorage.getItem("idToken");
+
+    fetch(`http://127.0.0.1:5000/notifications/${notificationId}/read`, {
+        method: "PUT",
+        headers: {
+            "Authorization": token
+        }
+    })
+    .then(() => location.reload());
+}
+
+
+function markAllRead() {
+    const token = localStorage.getItem("idToken");
+
+    fetch("http://127.0.0.1:5000/notifications/read-all", {
+        method: "PUT",
+        headers: {
+            "Authorization": token
+        }
+    })
+    .then(() => location.reload());
+}
+
+function applyFilter() {
+    if (currentFilter === "all") {
+        renderNotifications(allNotifications);
+    } else {
+        const unread = allNotifications.filter(n => !n.is_read);
+        renderNotifications(unread);
+    }
+}
+
+function setActiveTab(tab) {
+
+    const allTab = document.getElementById("allTab");
+    const unreadTab = document.getElementById("unreadTab");
+
+    // Reset both
+    allTab.classList.remove("border-b-primary", "text-primary");
+    unreadTab.classList.remove("border-b-primary", "text-primary");
+
+    allTab.classList.add("border-b-transparent", "text-[#617589]");
+    unreadTab.classList.add("border-b-transparent", "text-[#617589]");
+
+    // Activate selected
+    if (tab === "all") {
+        allTab.classList.remove("border-b-transparent", "text-[#617589]");
+        allTab.classList.add("border-b-primary", "text-primary");
+    } else {
+        unreadTab.classList.remove("border-b-transparent", "text-[#617589]");
+        unreadTab.classList.add("border-b-primary", "text-primary");
+    }
+}
+
+function showAll() {
+    currentFilter = "all";
+    setActiveTab("all");
+    applyFilter();
+}
+
+function showUnread() {
+    currentFilter = "unread";
+    setActiveTab("unread");
+    applyFilter();
+}
+</script>
 </body></html>
