@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notifications Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col max-w-[430px] mx-auto bg-white dark:bg-background-dark overflow-x-hidden border-x border-gray-200 dark:border-gray-800">
+<!-- TopAppBar -->
+<div class="flex items-center bg-white dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10 border-b border-gray-100 dark:border-gray-800">
+<div class="text-[#111418] dark:text-white flex size-12 shrink-0 items-center cursor-pointer">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</div>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Notifications</h2>
+<div class="flex w-12 items-center justify-end">
+<button onclick="markAllRead()" class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-[#111418] dark:text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<div class="text-[#111418] dark:text-white">
+<span class="material-symbols-outlined">done_all</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="bg-white dark:bg-background-dark">
+  <div class="flex border-b border-[#dbe0e6] dark:border-gray-800 px-4 justify-between">
+
+    <a id="allTab"
+       onclick="showAll()"
+       class="flex flex-col items-center justify-center border-b-[3px] pb-[13px] pt-4 flex-1 cursor-pointer border-b-primary text-primary">
+      <p class="text-sm font-bold leading-normal tracking-[0.015em]">All</p>
+    </a>
+
+    <a id="unreadTab"
+       onclick="showUnread()"
+       class="flex flex-col items-center justify-center border-b-[3px] pb-[13px] pt-4 flex-1 cursor-pointer border-b-transparent text-[#617589] dark:text-gray-400">
+      <p class="text-sm font-bold leading-normal tracking-[0.015em]">Unread</p>
+    </a>
+
+  </div>
+</div>
+<!-- Reminders Section Header -->
+<div class="bg-background-light dark:bg-background-dark/50">
+<h3 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-6">Reminders</h3>
+</div>
+
+<div id="notifications-container" class="flex flex-col bg-white dark:bg-background-dark"></div>
+
+<script>
+
+let allNotifications = [];
+let currentFilter = "all";
+document.addEventListener("DOMContentLoaded", function () {
+
+    const token = localStorage.getItem("idToken");
+
+    if (!token) {
+        alert("Please login first");
+        window.location.href = "login.html";
+        return;
+    }
+
+    fetch("http://127.0.0.1:5000/notifications", {
+        method: "GET",
+        headers: {
+            "Authorization": token
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+    allNotifications = data;
+    applyFilter();
+})
+    .catch(err => console.error(err));
+});
+
+
+function renderNotifications(notifications) {
+    const container = document.getElementById("notifications-container");
+    container.innerHTML = "";
+
+    if (notifications.length === 0) {
+        container.innerHTML = `
+            <p class="p-4 text-gray-500 text-center">
+                No notifications yet
+            </p>
+        `;
+        return;
+    }
+
+    notifications.forEach(notif => {
+
+        const card = document.createElement("div");
+        card.className = `
+            flex items-center gap-4 px-4 min-h-[80px] py-3 
+            justify-between border-b border-gray-50 dark:border-gray-800
+        `;
+
+        const isUnread = !notif.is_read;
+
+        card.innerHTML = `
+            <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="text-primary flex items-center justify-center rounded-xl bg-primary/10 dark:bg-primary/20 shrink-0 size-12">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </div>
+
+                    <div class="flex flex-col justify-center">
+                        <p class="text-base font-semibold ${isUnread ? 'text-[#111418] dark:text-white' : 'text-gray-400'}">
+                            ${notif.title}
+                        </p>
+                        <p class="text-sm ${isUnread ? 'text-[#617589] dark:text-gray-400' : 'text-gray-400'}">
+                            ${notif.message}
+                        </p>
+                    </div>
+                </div>
+
+                ${isUnread ? `
+                    <button onclick="markAsRead(${notif.id})"
+                        class="text-blue-500 text-sm">
+                        Mark as read
+                    </button>
+                ` : `
+                    <span class="text-green-500 text-sm font-semibold">✓ Read</span>
+                `}
+            </div>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+
+function markAsRead(notificationId) {
+    const token = localStorage.getItem("idToken");
+
+    fetch(`http://127.0.0.1:5000/notifications/${notificationId}/read`, {
+        method: "PUT",
+        headers: {
+            "Authorization": token
+        }
+    })
+    .then(() => location.reload());
+}
+
+
+function markAllRead() {
+    const token = localStorage.getItem("idToken");
+
+    fetch("http://127.0.0.1:5000/notifications/read-all", {
+        method: "PUT",
+        headers: {
+            "Authorization": token
+        }
+    })
+    .then(() => location.reload());
+}
+
+function applyFilter() {
+    if (currentFilter === "all") {
+        renderNotifications(allNotifications);
+    } else {
+        const unread = allNotifications.filter(n => !n.is_read);
+        renderNotifications(unread);
+    }
+}
+
+function setActiveTab(tab) {
+
+    const allTab = document.getElementById("allTab");
+    const unreadTab = document.getElementById("unreadTab");
+
+    // Reset both
+    allTab.classList.remove("border-b-primary", "text-primary");
+    unreadTab.classList.remove("border-b-primary", "text-primary");
+
+    allTab.classList.add("border-b-transparent", "text-[#617589]");
+    unreadTab.classList.add("border-b-transparent", "text-[#617589]");
+
+    // Activate selected
+    if (tab === "all") {
+        allTab.classList.remove("border-b-transparent", "text-[#617589]");
+        allTab.classList.add("border-b-primary", "text-primary");
+    } else {
+        unreadTab.classList.remove("border-b-transparent", "text-[#617589]");
+        unreadTab.classList.add("border-b-primary", "text-primary");
+    }
+}
+
+function showAll() {
+    currentFilter = "all";
+    setActiveTab("all");
+    applyFilter();
+}
+
+function showUnread() {
+    currentFilter = "unread";
+    setActiveTab("unread");
+    applyFilter();
+}
+</script>
+</body></html>
